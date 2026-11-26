@@ -13,6 +13,14 @@ $(document).ready(function() {
 	});
 
 
+	/* Close the menu after a link is tapped */
+	$('.main-navigation a').on('click', function() {
+		$('.main-navigation').hide();
+		$('#myBtn').removeClass('change');
+		$('body').removeClass('stop-scroll');
+	});
+
+
 	/* About me slider */
 	$('.about-me-slider').slick({
 		slidesToShow: 1,
