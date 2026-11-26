@@ -1,6 +1,6 @@
-/* Contact form. EmailJS keys are NOT stored here; fill them in locally before deploying.
-   Until all three are set, the form opens the visitor's email app instead and says so. */
-var EMAILJS = { serviceId: '', templateId: '', publicKey: '' };
+/* Contact form. Sends through FormSubmit (no keys) to the address below.
+   If sending fails, the visitor gets an honest message and a mailto link. */
+var FORM_ENDPOINT = 'https://formsubmit.co/ajax/fatydel447@gmail.com';
 var TO_EMAIL = 'fatydel447@gmail.com';
 
 (function () {
@@ -21,21 +21,16 @@ var TO_EMAIL = 'fatydel447@gmail.com';
     if (form.website.value) return; // honeypot
     if (!f.name || !f.email || !f.message) { say('Please fill in your name, email and message.'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { say('Please enter a valid email address.'); return; }
-    if (!(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey)) {
-      msg.innerHTML = '';
-      var a = document.createElement('a'); a.href = mailto(f); a.textContent = 'Click here to send it from your email app';
-      msg.className = 'form-msg';
-      msg.appendChild(document.createTextNode('The form cannot send directly yet. '));
-      msg.appendChild(a); msg.appendChild(document.createTextNode(', or write to ' + TO_EMAIL + '.'));
-      return;
-    }
     say('Sending...');
-    fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service_id: EMAILJS.serviceId, template_id: EMAILJS.templateId, user_id: EMAILJS.publicKey,
-        template_params: { from_name: f.name, reply_to: f.email, subject: f.subject, message: f.message } })
+    fetch(FORM_ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: f.name, email: f.email, _replyto: f.email,
+        _subject: f.subject || ('Portfolio message from ' + f.name), message: f.message, _captcha: 'false', _template: 'table' })
     }).then(function (r) {
       if (!r.ok) throw new Error('send failed');
+      return r.json();
+    }).then(function (d) {
+      if (!d || (d.success !== true && d.success !== 'true')) throw new Error('send failed');
       form.reset(); say('Thanks, your message was sent.', true);
     }).catch(function () {
       msg.innerHTML = ''; msg.className = 'form-msg';
