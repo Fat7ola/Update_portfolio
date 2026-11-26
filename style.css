@@ -971,3 +971,45 @@
   .top-banner__inner .top-banner__image { width: 70%; max-width: 70%; margin-bottom: 0; }
   .top-banner__inner .top-banner__text { width: 100%; max-width: none; margin-bottom: 0; }
 }
+
+/* Thank-you page */
+.thanks { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: linear-gradient(rgba(0,0,0,.92), rgba(0,0,0,.92)), url("top-banner-bckg.jpg") center / cover; overflow-y: auto; }
+.thanks[hidden] { display: none; }
+.thanks__card { width: 100%; max-width: 560px; padding: 48px 36px; text-align: center; border: 1px solid #c18f59; background: rgba(20,20,20,.85); }
+.thanks__logo { display: inline-block; margin-bottom: 26px; }
+.thanks__title { margin: 0; font-family: "Calisto-MT-Bold", Georgia, serif; font-size: clamp(34px, 8vw, 54px); line-height: 1.15; color: #fff; }
+.thanks__title em { font-style: normal; color: #c18f59; }
+.thanks__line { width: 60px; height: 2px; margin: 22px auto; background: #c18f59; }
+.thanks__text { margin: 0 0 30px; color: #bbb; font-size: 18px; line-height: 1.6; }
+.thanks__btn { background: transparent; cursor: pointer; font-family: inherit; }
+/* Hero: centred layout on phones */
+@media (max-width: 520px) {
+  .top-banner__inner { align-items: center; text-align: center; }
+  .top-banner__inner .top-banner__image { width: 80%; max-width: 320px; }
+  .top-banner__inner .top-banner__text p { margin-left: auto; margin-right: auto; }
+  .top-banner__inner .top-banner__h2 { font-size: clamp(36px, 11vw, 46px); }
+}
+
+/* Colour theme: light Projects, dark Certificates (accents gold / teal) */
+.fh5co-books { margin: 0; padding: 70px 0 80px; background: #f3ebdf; }
+.fh5co-certs { padding: 70px 0 80px; background: #14171e; }
+.fh5co-books .universal-h2 { color: #1a1a1a; }
+.fh5co-certs .universal-h2 { color: #fff; }
+.projects-list .single-book { background: #fff; border: 1px solid #e6dccd; border-top: 4px solid #c18f59; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.projects-list .single-book:nth-child(2) { border-top-color: #2f7f93; }
+.projects-list .single-book:nth-child(3) { border-top-color: #c18f59; }
+.projects-list .single-book__title { color: #1a1a1a; }
+.project-meta { color: #8a5f2f; }
+.project-text { color: #555; }
+.project-links .brand-button { color: #8a5f2f; border-color: #c18f59; }
+.projects-list .single-book:nth-child(2) .brand-button { color: #2f7f93; border-color: #2f7f93; }
+.project-links .brand-button:hover, .projects-list .single-book:nth-child(2) .brand-button:hover { color: #1a1a1a; border-color: #1a1a1a; }
+.cert-list .cert { background: #1e222b; border: 0; border-left: 5px solid #c18f59; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.cert-list .cert:nth-child(even) { border-left-color: #5fb3c4; }
+.cert h4 { color: #fff; }
+.cert p { color: #b9bdc6; }
+.cert span { color: #d4a76a; }
+.cert .brand-button { color: #d4a76a; border-color: #c18f59; }
+.cert-list .cert:nth-child(even) .brand-button { color: #5fb3c4; border-color: #5fb3c4; }
+.cert .brand-button:hover { color: #fff; border-color: #fff; }
